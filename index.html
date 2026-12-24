@@ -3,133 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>THOR vs DOCTOR DOOM — Cosmic Beam Clash</title>
+<title>MARVEL COSMIC CLASH — Multiverse Beam Simulator</title>
 <style>
   @import url('https://googleapis.com');
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  body { background-color: #05060a; color: #fff; font-family: 'Orbitron', sans-serif; overflow: hidden; display: flex; flex-direction: column; height: 100vh; touch-action: manipulation; }
-  #top-hud { position: absolute; top: 0; left: 0; width: 100%; padding: 14px 24px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 10; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
-  .fighter-hud { width: 39%; display: flex; flex-direction: column; gap: 5px; }
-  .fighter-hud.doom { align-items: flex-end; text-align: right; }
-  .fighter-name { font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px; text-shadow: 0 0 15px currentColor; }
-  .thor .fighter-name { color: #38bdf8; }
-  .doom .fighter-name { color: #22c55e; }
-  .form-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 4px; letter-spacing: 1px; text-transform: uppercase; display: inline-block; }
-  .hp-bar-container { width: 100%; height: 16px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3); border-radius: 3px; overflow: hidden; }
+  body { background: #05060a; color: #fff; font-family: 'Orbitron', sans-serif; overflow: hidden; height: 100vh; touch-action: manipulation; }
+
+  /* CHARACTER SELECT SCREEN */
+  #select-screen {
+    position: fixed; inset: 0; z-index: 50;
+    background: radial-gradient(circle at top, #171c3a 0%, #05060a 75%);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 16px 20px 20px; overflow-y: auto;
+  }
+  #select-screen.hidden { display: none; }
+  .site-header { text-align: center; }
+  .site-title { font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 900; letter-spacing: 2px; color: #fbbf24; text-shadow: 0 0 18px rgba(251,191,36,0.6); }
+  .site-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 3px; }
+
+  .filter-tabs { display: flex; justify-content: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .tab-btn {
+    background: rgba(30,41,59,0.85); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.3);
+    padding: 7px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: #fbbf24; color: #000; border-color: #fde047; box-shadow: 0 0 12px rgba(251,191,36,0.5); }
+
+  .roster-section { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+  .roster-label { font-size: 0.78rem; font-weight: 900; letter-spacing: 1px; display: flex; justify-content: space-between; }
+  .scroll-bar {
+    display: flex; gap: 10px; overflow-x: auto; padding: 8px 4px 12px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .scroll-bar::-webkit-scrollbar { height: 6px; }
+  .scroll-bar::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+  .char-card {
+    flex: 0 0 132px; background: rgba(15, 23, 42, 0.9); border: 2px solid rgba(148,163,184,0.25);
+    border-radius: 10px; padding: 10px 8px; text-align: center; cursor: pointer; transition: transform 0.15s;
+  }
+  .char-card.selected-left { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56,189,248,0.65); transform: scale(1.04); background: rgba(14, 116, 144, 0.35); }
+  .char-card.selected-right { border-color: #22c55e; box-shadow: 0 0 16px rgba(34,197,94,0.65); transform: scale(1.04); background: rgba(21, 128, 61, 0.35); }
+  .char-dot { width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 6px; border: 2px solid #fff; }
+  .char-name { font-size: 0.74rem; font-weight: 900; color: #fff; line-height: 1.2; }
+  .char-team { font-size: 0.6rem; color: #94a3b8; margin-top: 3px; text-transform: uppercase; }
+  .char-max { font-size: 0.58rem; color: #fbbf24; margin-top: 4px; font-weight: 700; }
+
+  .matchup-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: rgba(15,23,42,0.95); border: 1px solid rgba(255,255,255,0.12);
+    padding: 12px 18px; border-radius: 12px; margin-top: 6px;
+  }
+  .vs-name { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 900; }
+  #start-battle-btn {
+    background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; border: 1px solid #fde047;
+    padding: 14px 26px; border-radius: 8px; font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 22px rgba(245,158,11,0.6);
+  }
+
+  /* BATTLE ARENA HUD */
+  #top-hud { position: absolute; top: 0; left: 0; width: 100%; padding: 12px 20px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 10; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
+  .fighter-hud { width: 39%; display: flex; flex-direction: column; gap: 4px; }
+  .fighter-hud.right { align-items: flex-end; text-align: right; }
+  .fighter-name { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 900; text-shadow: 0 0 12px currentColor; }
+  .form-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; display: inline-block; }
+  .hp-bar-container { width: 100%; height: 15px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3); border-radius: 3px; overflow: hidden; }
   .hp-fill { height: 100%; width: 100%; transition: width 0.1s linear; }
-  .thor .hp-fill { background: linear-gradient(90deg, #0284c7, #38bdf8, #bae6fd); box-shadow: 0 0 12px #38bdf8; }
-  .doom .hp-fill { background: linear-gradient(90deg, #86efac, #22c55e, #15803d); box-shadow: 0 0 12px #22c55e; float: right; }
-  .stats-row { display: flex; gap: 12px; font-size: 0.72rem; color: #cbd5e1; }
-  .doom .stats-row { justify-content: flex-end; }
+  .stats-row { display: flex; gap: 10px; font-size: 0.68rem; color: #cbd5e1; }
+  .right .stats-row { justify-content: flex-end; }
   .stat-val { font-weight: 700; color: #fff; }
-  #clash-status { text-align: center; font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 900; color: #fbbf24; text-shadow: 0 0 15px #f59e0b; padding-top: 6px; }
-  #arena { flex: 1; width: 100%; height: 100%; display: block; }
-  #controls-panel { position: absolute; bottom: 0; left: 0; width: 100%; padding: 14px 24px 18px; background: linear-gradient(to top, rgba(3, 5, 12, 0.98) 70%, rgba(3, 5, 12, 0) 100%); display: flex; justify-content: space-between; align-items: center; gap: 18px; z-index: 20; border-top: 1px solid rgba(255,255,255,0.1); }
-  .control-group { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .control-group.center { flex: 0 0 auto; align-items: center; gap: 8px; }
-  .slider-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; }
+  #clash-status { text-align: center; font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 900; color: #fbbf24; padding-top: 4px; }
+  #arena { width: 100%; height: 100%; display: block; }
+
+  #controls-panel { position: absolute; bottom: 0; left: 0; width: 100%; padding: 12px 20px 16px; background: linear-gradient(to top, rgba(3, 5, 12, 0.98) 72%, rgba(3, 5, 12, 0) 100%); display: flex; justify-content: space-between; align-items: center; gap: 14px; z-index: 20; border-top: 1px solid rgba(255,255,255,0.1); }
+  .control-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .control-group.center { flex: 0 0 auto; align-items: center; gap: 6px; }
+  .slider-header { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 700; }
   input[type=range] { -webkit-appearance: none; width: 100%; height: 12px; border-radius: 6px; background: #1e293b; outline: none; }
-  #thor-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #38bdf8; border: 2px solid #fff; box-shadow: 0 0 15px #38bdf8; }
-  #doom-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #22c55e; border: 2px solid #fff; box-shadow: 0 0 15px #22c55e; }
-  .btn-row { display: flex; gap: 10px; align-items: center; }
-  button { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.8rem; padding: 13px 16px; border-radius: 8px; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; touch-action: manipulation; }
-  #fire-btn { background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; font-size: 0.95rem; padding: 16px 26px; box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); border: 1px solid #7dd3fc; }
-  #fire-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: #fde047; box-shadow: 0 0 30px rgba(245, 158, 11, 0.95); transform: scale(1.05); }
-  .secondary-btn { background: rgba(30, 41, 59, 0.95); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
-  .secondary-btn.on { border-color: #22c55e; color: #4ade80; box-shadow: 0 0 12px rgba(34, 197, 94, 0.35); }
-  .hint-text { font-size: 0.68rem; color: #94a3b8; text-align: center; }
-  #winner-banner { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) scale(0.85); background: rgba(5, 8, 18, 0.95); border: 2px solid #fbbf24; padding: 24px 42px; border-radius: 12px; text-align: center; z-index: 30; opacity: 0; pointer-events: none; transition: all 0.25s ease; box-shadow: 0 0 50px rgba(251, 191, 36, 0.5); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+  .btn-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  button.ctrl-btn { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.74rem; padding: 11px 13px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); background: rgba(30,41,59,0.95); color: #e2e8f0; cursor: pointer; touch-action: manipulation; }
+  button.ctrl-btn.on { border-color: #22c55e; color: #4ade80; }
+  #fire-btn { background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; font-size: 0.9rem; padding: 14px 22px; border: 1px solid #7dd3fc; box-shadow: 0 0 18px rgba(56,189,248,0.5); }
+  #fire-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: #fde047; transform: scale(1.05); }
+
+  #winner-banner { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) scale(0.85); background: rgba(5,8,18,0.95); border: 2px solid #fbbf24; padding: 22px 36px; border-radius: 12px; text-align: center; z-index: 30; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
   #winner-banner.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
-  #winner-title { font-family: 'Cinzel', serif; font-size: 1.9rem; font-weight: 900; margin-bottom: 8px; }
-  #winner-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
 </style>
 </head>
 <body>
-  <div id="top-hud">
-    <div class="fighter-hud thor">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span class="fighter-name">THOR ODINSON</span>
-        <span id="thor-form-badge" class="form-badge">GOD OF THUNDER</span>
-      </div>
-      <div class="hp-bar-container"><div id="thor-hp" class="hp-fill"></div></div>
-      <div class="stats-row">
-        <span>OUTPUT: <span id="thor-gw" class="stat-val">12.5 GW</span></span>
-        <span>RECOIL: <span id="thor-recoil" class="stat-val">0.4 G</span></span>
-        <span>POWER: <span id="thor-pct-hud" class="stat-val">25%</span></span>
-      </div>
-    </div>
-    <div id="clash-status">
-      <div id="clash-title">READY FOR COMBAT</div>
-      <div id="clash-sub" style="font-family:'Orbitron'; font-size:0.7rem; color:#94a3b8; margin-top:4px;">HOLD UNLEASH BLAST TO FIRE</div>
-    </div>
-    <div class="fighter-hud doom">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span id="doom-form-badge" class="form-badge">LATVERIAN MONARCH</span>
-        <span class="fighter-name">DOCTOR DOOM</span>
-      </div>
-      <div class="hp-bar-container"><div id="doom-hp" class="hp-fill"></div></div>
-      <div class="stats-row">
-        <span>POWER: <span id="doom-pct-hud" class="stat-val">25%</span></span>
-        <span>RECOIL: <span id="doom-recoil" class="stat-val">0.4 G</span></span>
-        <span>OUTPUT: <span id="doom-gw" class="stat-val">12.5 GW</span></span>
+
+  <!-- CHARACTER SELECT SCREEN -->
+  <div id="select-screen">
+    <div class="site-header">
+      <div class="site-title">MARVEL COSMIC CLASH</div>
+      <div class="site-sub">Scroll horizontally to pick YOUR fighter and the OPPOSING fighter</div>
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="tab-btn active" data-team="ALL">ALL MOVIES</button>
+        <button class="tab-btn" data-team="AVENGERS">AVENGERS</button>
+        <button class="tab-btn" data-team="FANTASTIC 4">FANTASTIC 4</button>
+        <button class="tab-btn" data-team="X-MEN">X-MEN</button>
       </div>
     </div>
-  </div>
-  <canvas id="arena"></canvas>
-  <div id="winner-banner">
-    <div id="winner-title">THOR VICTORIOUS</div>
-    <div id="winner-sub">Cosmic blast shattered Doom's defenses!</div>
-    <button id="rematch-btn" style="background:#fbbf24; color:#000;">RESET ARENA</button>
-  </div>
-  <div id="controls-panel">
-    <div class="control-group">
-      <div class="slider-header" style="color:#38bdf8;">
-        <span>THOR POWER (1-100%)</span>
-        <span id="thor-slider-label">25% — God of Thunder</span>
+
+    <div class="roster-section">
+      <div class="roster-label" style="color:#38bdf8;">
+        <span>1. YOUR FIGHTER (LEFT SIDE)</span>
+        <span id="left-picked-label">THOR ODINSON</span>
       </div>
-      <input type="range" id="thor-slider" min="1" max="100" value="25">
+      <div class="scroll-bar" id="left-roster"></div>
     </div>
-    <div class="control-group center">
-      <div class="btn-row">
-        <button id="sound-btn" class="secondary-btn">🔇 SOUND: OFF</button>
-        <button id="fire-btn">⚡ UNLEASH BLAST</button>
-        <button id="ai-btn" class="secondary-btn on">🤖 DOOM AI: ON</button>
+
+    <div class="roster-section">
+      <div class="roster-label" style="color:#22c55e;">
+        <span>2. OPPOSING FIGHTER (RIGHT SIDE)</span>
+        <span id="right-picked-label">DOCTOR DOOM</span>
       </div>
-      <div class="hint-text">Hold <b>UNLEASH BLAST</b> or <b>SPACE</b> &bull; Slide power to transform</div>
+      <div class="scroll-bar" id="right-roster"></div>
     </div>
-    <div class="control-group">
-      <div class="slider-header" style="color:#22c55e;">
-        <span id="doom-slider-label">Latverian Monarch — 25%</span>
-        <span>DOOM POWER (1-100%)</span>
+
+    <div class="matchup-bar">
+      <div>
+        <div style="font-size:0.65rem; color:#38bdf8;">PLAYER 1</div>
+        <div class="vs-name" id="vs-left" style="color:#38bdf8;">THOR</div>
       </div>
-      <input type="range" id="doom-slider" min="1" max="100" value="25">
+      <button id="start-battle-btn">⚡ START CLASH</button>
+      <div style="text-align:right;">
+        <div style="font-size:0.65rem; color:#22c55e;">OPPONENT</div>
+        <div class="vs-name" id="vs-right" style="color:#22c55e;">DOCTOR DOOM</div>
+      </div>
     </div>
   </div>
 
-<script>
-class SoundEngine {
-  constructor() { this.ctx = null; this.enabled = false; this.beamNodes = null; }
-  init() {
-    if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-  }
-  toggle() { this.init(); this.enabled = !this.enabled; if (!this.enabled) this.stopBeams(); return this.enabled; }
-  playTone(f1, f2, type, dur, vol) {
-    if (!this.enabled || !this.ctx) return;
-    const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-    osc.type = type; osc.frequency.setValueAtTime(f1, now); osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
-    gain.gain.setValueAtTime(vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.05);
-    osc.connect(gain); gain.connect(this.ctx.destination); osc.start(now); osc.stop(now + dur + 0.06);
-  }
-  playTransformation(isThor, tier) { this.playTone(isThor ? 140 + tier * 65 : 110 + tier * 55, isThor ? 420 + tier * 140 : 340 + tier * 110, isThor ? 'sawtooth' : 'square', 0.45, 0.18); }
-  playThunderCrack(intensity = 1) {
-    if (!this.enabled || !this.ctx) return;
-    const now = this.ctx.currentTime, len = Math.floor(this.ctx.sampleRate * 0.4), buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.1));
-    const src = this.ctx.createBufferSource(); src.buffer = buf;
-    const gain = this.ctx.createGain(); gain.gain.setValueAtTime(Math.min(0.35, 0.12 + intensity * 0.2), now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-    src.connect(gain); gain.connect(this.ctx.destination); src.start(now);
-  }
-  startBeams() {
-    if (!this.enabled || !this.ctx || this.beamNodes) return;
-    const now = this.ctx.currentTime, tOsc = this.ctx.createOscillator(), dOsc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+  <!-- BATTLE ARENA HUD -->
+  <div id="top-hud">
+    <div class="fighter-hud left">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="fighter-name" id="hud-left-name" style="color:#38bdf8;">THOR</span>
+        <span id="left-form-badge" class="form-badge">GOD OF THUNDER</span>
+      </div>
+      <div class="hp-bar-container"><div id="left-hp" class="hp-fill"></div></div>
+      <div class="stats-row">
+        <span>OUTPUT: <span id="left-gw" class="stat-val">12.5 GW</span></span>
+        <span>RECOIL: <span id="left-recoil" class="stat-val">0.4 G</span></span>
+        <span>POWER: <span id="left-pct-hud" class="stat-val">25%</span></span>
+      </div>
+    </div>
+
+    <div id="clash-status">
+      <div id="clash-title">READY FOR COMBAT</div>
+      <div id="clash-sub" style="font-family:'Orbitron'; font-size:0.66rem; color:#94a3b8; margin-top:3px;">HOLD UNLEASH BLAST</div>
+    </div>
+
+    <div class="fighter-hud right">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span id="right-form-badge" class="form-badge">LATVERIAN MONARCH</span>
