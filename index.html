@@ -2,161 +2,103 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>MARVEL COSMIC CLASH</title>
+<title>MARVEL BEAM CLASH</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-body{background:#05060a;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh}
-#sel{position:fixed;inset:0;z-index:50;background:#070a14;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
-#sel.hide{display:none}
+body{background:#05070f;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh}
+#menu{position:fixed;inset:0;z-index:20;background:#070b19;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
 .tabs{display:flex;justify-content:center;gap:8px;margin:8px 0}
-.tab{background:#1e293b;color:#fff;border:1px solid #475569;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:bold}
+.tab{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:12px}
 .tab.on{background:#fbbf24;color:#000}
-.bar{display:flex;gap:10px;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
-.card{flex:0 0 120px;background:#0f172a;border:2px solid #334155;border-radius:10px;padding:10px 6px;text-align:center}
-.card.sl{border-color:#38bdf8;background:#0c4a6e}
-.card.sr{border-color:#22c55e;background:#14532d}
-.dot{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;border:2px solid #fff}
-.vs{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:12px 16px;border-radius:10px;border:1px solid #334155}
-#go{background:#ef4444;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-weight:900;font-size:15px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 118px;background:#0f172a;border:2px solid #334155;border-radius:10px;padding:10px 6px;text-align:center}
+.card.p1{border-color:#38bdf8;background:#0c4a6e}
+.card.p2{border-color:#22c55e;background:#14532d}
+.orb{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;border:2px solid #fff}
+.bot{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:12px 16px;border-radius:10px;border:1px solid #334155}
+#play{background:#ef4444;color:#fff;border:none;padding:14px 24px;border-radius:8px;font-weight:900;font-size:15px}
 #hud{position:absolute;top:0;left:0;width:100%;padding:12px 16px;display:flex;justify-content:space-between;pointer-events:none}
-.fh{width:38%}
-.hpbox{width:100%;height:14px;background:#1e293b;border:1px solid #64748b;border-radius:4px;overflow:hidden;margin:4px 0}
-.hp{height:100%;width:100%}
-#ctrls{position:absolute;bottom:0;left:0;width:100%;padding:12px 16px;background:rgba(5,6,10,0.92);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.cg{flex:1;display:flex;flex-direction:column;gap:5px}
-input[type=range]{width:100%;height:12px}
-button.cb{padding:12px 14px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:bold;font-size:12px}
-button.cb.on{border-color:#22c55e;color:#4ade80}
-#fire{background:#0284c7;font-size:14px;padding:14px 20px}
-#fire.act{background:#f59e0b;color:#000}
-#win{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#0f172a;border:2px solid #fbbf24;padding:24px;border-radius:12px;text-align:center;display:none;z-index:40}
+.side{width:38%}
+.bar{width:100%;height:14px;background:#1e293b;border:1px solid #64748b;border-radius:4px;overflow:hidden;margin:4px 0}
+.fill{height:100%;width:100%}
+#pad{position:absolute;bottom:0;left:0;width:100%;padding:12px 16px;background:rgba(5,7,15,0.92);display:flex;align-items:center;gap:12px}
+.box{flex:1;display:flex;flex-direction:column;gap:4px}
+input[type=range]{width:100%;height:14px}
+.btn{padding:12px 14px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:bold;font-size:12px}
+.btn.on{border-color:#22c55e;color:#4ade80}
+#blast{background:#0284c7;font-size:14px;padding:15px 22px}
+#blast.act{background:#f59e0b;color:#000}
+#over{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#0f172a;border:2px solid #fbbf24;padding:24px;border-radius:12px;text-align:center;display:none;z-index:30}
 </style>
 </head>
 <body>
-<div id="sel">
-  <div style="text-align:center">
-    <h2 style="color:#fbbf24">MARVEL COSMIC CLASH</h2>
-    <div class="tabs" id="tabs">
-      <button class="tab on" data-t="ALL">ALL</button>
-      <button class="tab" data-t="AVENGERS">AVENGERS</button>
-      <button class="tab" data-t="FANTASTIC 4">FANTASTIC 4</button>
-      <button class="tab" data-t="X-MEN">X-MEN</button>
-    </div>
-  </div>
-  <div><div style="color:#38bdf8;font-size:12px;font-weight:bold">1. YOUR FIGHTER (SWIPE):</div><div class="bar" id="bl"></div></div>
-  <div><div style="color:#22c55e;font-size:12px;font-weight:bold">2. OPPOSING FIGHTER (SWIPE):</div><div class="bar" id="br"></div></div>
-  <div class="vs">
-    <b id="vsl" style="color:#38bdf8">THOR</b>
-    <button id="go">START CLASH</button>
-    <b id="vsr" style="color:#22c55e">DOCTOR DOOM</b>
-  </div>
+<div id="menu">
+  <div style="text-align:center"><h2 style="color:#fbbf24">MARVEL BEAM CLASH</h2><div class="tabs" id="tabs"><button class="tab on" data-t="ALL">ALL</button><button class="tab" data-t="AVENGERS">AVENGERS</button><button class="tab" data-t="F4">FANTASTIC 4</button><button class="tab" data-t="XMEN">X-MEN</button></div></div>
+  <div><b style="color:#38bdf8;font-size:12px">1. SWIPE & PICK YOUR HERO:</b><div class="row" id="r1"></div></div>
+  <div><b style="color:#22c55e;font-size:12px">2. SWIPE & PICK OPPONENT:</b><div class="row" id="r2"></div></div>
+  <div class="bot"><b id="n1" style="color:#38bdf8">THOR</b><button id="play">START FIGHT</button><b id="n2" style="color:#22c55e">DOCTOR DOOM</b></div>
 </div>
 <div id="hud">
-  <div class="fh"><b id="hln" style="color:#38bdf8">THOR</b> <span id="fl" style="font-size:11px"></span><div class="hpbox"><div id="hpl" class="hp" style="background:#38bdf8"></div></div><div id="stl" style="font-size:11px"></div></div>
-  <b id="ct" style="color:#fbbf24;font-size:14px">READY</b>
-  <div class="fh" style="text-align:right"><span id="fr" style="font-size:11px"></span> <b id="hrn" style="color:#22c55e">DOCTOR DOOM</b><div class="hpbox"><div id="hpr" class="hp" style="background:#22c55e;float:right"></div></div><div id="str" style="font-size:11px"></div></div>
+  <div class="side"><b id="h1" style="color:#38bdf8">THOR</b> <small id="f1"></small><div class="bar"><div id="hp1" class="fill" style="background:#38bdf8"></div></div><small id="s1"></small></div>
+  <b id="mid" style="color:#fbbf24">READY</b>
+  <div class="side" style="text-align:right"><small id="f2"></small> <b id="h2" style="color:#22c55e">DOCTOR DOOM</b><div class="bar"><div id="hp2" class="fill" style="background:#22c55e;float:right"></div></div><small id="s2"></small></div>
 </div>
-<canvas id="cv"></canvas>
-<div id="win"><h2 id="wt">VICTORY</h2><br><button id="rm" class="cb" style="background:#fbbf24;color:#000">REMATCH</button> <button id="ch" class="cb">ROSTER</button></div>
-<div id="ctrls">
-  <div class="cg"><span id="sll" style="font-size:11px;color:#38bdf8">25%</span><input type="range" id="sl" min="1" max="100" value="25"></div>
-  <div style="display:flex;gap:6px"><button id="rb" class="cb">ROSTER</button><button id="sb" class="cb">SOUND: OFF</button><button id="fire" class="cb">UNLEASH BLAST</button><button id="ab" class="cb on">AI: ON</button></div>
-  <div class="cg"><span id="srl" style="font-size:11px;color:#22c55e;text-align:right">25%</span><input type="range" id="sr" min="1" max="100" value="25"></div>
+<canvas id="c"></canvas>
+<div id="over"><h2 id="wt">WINNER</h2><br><button id="re" class="btn" style="background:#fbbf24;color:#000">REMATCH</button> <button id="bk" class="btn">ROSTER</button></div>
+<div id="pad">
+  <div class="box"><small id="l1" style="color:#38bdf8">25%</small><input type="range" id="p1" min="1" max="100" value="25"></div>
+  <button id="mb" class="btn">ROSTER</button><button id="sb" class="btn">SOUND: OFF</button><button id="blast" class="btn">UNLEASH BLAST</button><button id="ab" class="btn on">AI: ON</button>
+  <div class="box"><small id="l2" style="color:#22c55e;text-align:right">25%</small><input type="range" id="p2" min="1" max="100" value="25"></div>
 </div>
 <script>
-const R=[
+const C=[
 {n:'THOR',t:'AVENGERS',c:'#dc2626',a:'#1e293b',f:['God of Thunder','#38bdf8','Odinforce Thor','#f59e0b','Rune King Thor','#c084fc']},
 {n:'IRON MAN',t:'AVENGERS',c:'#991b1b',a:'#dc2626',f:['Mark 85','#38bdf8','Nano Unibeam','#f97316','Infinity Gauntlet','#a855f7']},
 {n:'SCARLET WITCH',t:'AVENGERS',c:'#7f1d1d',a:'#991b1b',f:['Sokovian Hex','#ef4444','Chaos Magic','#dc2626','Darkhold Witch','#be123c']},
 {n:'DR. STRANGE',t:'AVENGERS',c:'#b91c1c',a:'#1d4ed8',f:['Mystic Arts','#f59e0b','Time Stone','#10b981','Strange Supreme','#8b5cf6']},
 {n:'CAPT. MARVEL',t:'AVENGERS',c:'#1e3a8a',a:'#dc2626',f:['Starforce','#f59e0b','Binary Form','#fb923c','Sun-Reigniter','#fde047']},
 {n:'THANOS',t:'AVENGERS',c:'#4c1d95',a:'#ca8a04',f:['Mad Titan','#a855f7','Power Stone','#c026d3','Full Gauntlet','#fbbf24']},
-{n:'DOCTOR DOOM',t:'FANTASTIC 4',c:'#15803d',a:'#64748b',f:['Latverian Monarch','#22c55e','Sorcerer Doom','#10b981','God Emperor Doom','#f8fafc']},
-{n:'HUMAN TORCH',t:'FANTASTIC 4',c:'#ea580c',a:'#f97316',f:['Flame On!','#f97316','Plasma Inferno','#ef4444','Supernova','#38bdf8']},
-{n:'INVISIBLE WOMAN',t:'FANTASTIC 4',c:'#1d4ed8',a:'#2563eb',f:['Psionic Shield','#38bdf8','Hyperspace','#818cf8','Celestial Force','#e0f2fe']},
-{n:'SILVER SURFER',t:'FANTASTIC 4',c:'#94a3b8',a:'#cbd5e1',f:['Herald','#cbd5e1','Power Cosmic','#38bdf8','Cosmic Nova','#a855f7']},
-{n:'GALACTUS',t:'FANTASTIC 4',c:'#581c87',a:'#6b21a8',f:['World Devourer','#a855f7','Planet Siphon','#d946ef','Lifebringer God','#fbbf24']},
-{n:'CYCLOPS',t:'X-MEN',c:'#1e3a8a',a:'#1d4ed8',f:['Ruby Visor','#ef4444','Optic Blast','#dc2626','Visor-Off Max','#ff0033']},
-{n:'JEAN GREY',t:'X-MEN',c:'#991b1b',a:'#b91c1c',f:['Omega Telepath','#f59e0b','Phoenix Raptor','#f97316','Dark Phoenix','#ef4444']},
-{n:'MAGNETO',t:'X-MEN',c:'#7f1d1d',a:'#991b1b',f:['Magnetism','#a855f7','EM Storm','#c084fc','Pole Reversal','#f43f5e']},
-{n:'STORM',t:'X-MEN',c:'#f8fafc',a:'#1e293b',f:['Weather Goddess','#38bdf8','Omega Tempest','#bae6fd','Solar Lightning','#fde047']},
-{n:'APOCALYPSE',t:'X-MEN',c:'#1e3a8a',a:'#1d4ed8',f:['En Sabah Nur','#3b82f6','Celestial Tech','#6366f1','First Mutant','#38bdf8']}
+{n:'DOCTOR DOOM',t:'F4',c:'#15803d',a:'#64748b',f:['Latverian Monarch','#22c55e','Sorcerer Doom','#10b981','God Emperor Doom','#f8fafc']},
+{n:'HUMAN TORCH',t:'F4',c:'#ea580c',a:'#f97316',f:['Flame On!','#f97316','Plasma Inferno','#ef4444','Supernova','#38bdf8']},
+{n:'INVISIBLE WOMAN',t:'F4',c:'#1d4ed8',a:'#2563eb',f:['Psionic Shield','#38bdf8','Hyperspace','#818cf8','Celestial Force','#e0f2fe']},
+{n:'SILVER SURFER',t:'F4',c:'#94a3b8',a:'#cbd5e1',f:['Herald','#cbd5e1','Power Cosmic','#38bdf8','Cosmic Nova','#a855f7']},
+{n:'GALACTUS',t:'F4',c:'#581c87',a:'#6b21a8',f:['World Devourer','#a855f7','Planet Siphon','#d946ef','Lifebringer God','#fbbf24']},
+{n:'CYCLOPS',t:'XMEN',c:'#1e3a8a',a:'#1d4ed8',f:['Ruby Visor','#ef4444','Optic Blast','#dc2626','Visor-Off Max','#ff0033']},
+{n:'JEAN GREY',t:'XMEN',c:'#991b1b',a:'#b91c1c',f:['Omega Telepath','#f59e0b','Phoenix Raptor','#f97316','Dark Phoenix','#ef4444']},
+{n:'MAGNETO',t:'XMEN',c:'#7f1d1d',a:'#991b1b',f:['Magnetism','#a855f7','EM Storm','#c084fc','Pole Reversal','#f43f5e']},
+{n:'STORM',t:'XMEN',c:'#f8fafc',a:'#1e293b',f:['Weather Goddess','#38bdf8','Omega Tempest','#bae6fd','Solar Lightning','#fde047']},
+{n:'APOCALYPSE',t:'XMEN',c:'#1e3a8a',a:'#1d4ed8',f:['En Sabah Nur','#3b82f6','Celestial Tech','#6366f1','First Mutant','#38bdf8']}
 ];
-let S={flt:'ALL',lc:R[0],rc:R[6],lp:25,rp:25,lhp:100,rhp:100,lrx:0,rrx:0,fire:0,cp:0.5,ai:1,ait:0,over:0,tm:0,snd:0,ac:null,bn:null};
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-function rsz(){cv.width=innerWidth;cv.height=innerHeight;}onresize=rsz;rsz();
-function gf(c,p){const i=p<40?0:p<80?2:4;return{n:c.f[i],col:c.f[i+1],t:i/2};}
-function tone(f1,f2,d){if(!S.snd||!S.ac)return;const n=S.ac.currentTime,o=S.ac.createOscillator(),g=S.ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0.15,n);g.gain.exponentialRampToValueAtTime(0.001,n+d);o.connect(g);g.connect(S.ac.destination);o.start(n);o.stop(n+d);}
-function drawR(){
-const bl=document.getElementById('bl'),br=document.getElementById('br');bl.innerHTML='';br.innerHTML='';
-R.filter(c=>S.flt=='ALL'||c.t==S.flt).forEach(c=>{
-const d1=document.createElement('div');d1.className='card'+(S.lc==c?' sl':'');
-d1.innerHTML='<div class=dot style=background:'+c.f[5]+'></div><b style=font-size:11px>'+c.n+'</b><div style=font-size:9px;color:#94a3b8>'+c.t+'</div><div style=font-size:9px;color:#fbbf24>'+c.f[4]+'</div>';
-d1.onclick=()=>{S.lc=c;document.getElementById('vsl').textContent=c.n;drawR();};bl.appendChild(d1);
-const d2=document.createElement('div');d2.className='card'+(S.rc==c?' sr':'');
-d2.innerHTML='<div class=dot style=background:'+c.f[5]+'></div><b style=font-size:11px>'+c.n+'</b><div style=font-size:9px;color:#94a3b8>'+c.t+'</div><div style=font-size:9px;color:#fbbf24>'+c.f[4]+'</div>';
-d2.onclick=()=>{S.rc=c;document.getElementById('vsr').textContent=c.n;drawR();};br.appendChild(d2);
+let G={fl:'ALL',c1:C[0],c2:C[6],p1:25,p2:25,h1:100,h2:100,rx1:0,rx2:0,fire:0,cp:0.5,ai:1,at:0,end:0,t:0,snd:0,ac:null,osc:null};
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+function sz(){cv.width=innerWidth;cv.height=innerHeight;}onresize=sz;sz();
+function gf(c,p){const i=p<40?0:p<80?2:4;return{n:c.f[i],col:c.f[i+1],lv:i/2};}
+function beep(f1,f2,d){if(!G.snd||!G.ac)return;const n=G.ac.currentTime,o=G.ac.createOscillator(),g=G.ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0.15,n);g.gain.exponentialRampToValueAtTime(0.001,n+d);o.connect(g);g.connect(G.ac.destination);o.start(n);o.stop(n+d);}
+function cards(){
+const r1=document.getElementById('r1'),r2=document.getElementById('r2');r1.innerHTML='';r2.innerHTML='';
+C.filter(c=>G.fl=='ALL'||c.t==G.fl).forEach(c=>{
+const a=document.createElement('div');a.className='card'+(G.c1==c?' p1':'');a.innerHTML='<div class=orb style=background:'+c.f[5]+'></div><b style=font-size:11px>'+c.n+'</b><div style=font-size:9px;color:#fbbf24>'+c.f[4]+'</div>';a.onclick=()=>{G.c1=c;document.getElementById('n1').textContent=c.n;cards();};r1.appendChild(a);
+const b=document.createElement('div');b.className='card'+(G.c2==c?' p2':'');b.innerHTML='<div class=orb style=background:'+c.f[5]+'></div><b style=font-size:11px>'+c.n+'</b><div style=font-size:9px;color:#fbbf24>'+c.f[4]+'</div>';b.onclick=()=>{G.c2=c;document.getElementById('n2').textContent=c.n;cards();};r2.appendChild(b);
 });
 }
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.flt=b.dataset.t;drawR();});
-function upd(){
-const lf=gf(S.lc,S.lp),rf=gf(S.rc,S.rp);
-document.getElementById('sll').textContent=S.lp+'% '+lf.n;document.getElementById('srl').textContent=rf.n+' '+S.rp+'%';
-document.getElementById('fl').textContent=lf.n;document.getElementById('fr').textContent=rf.n;
-document.getElementById('hln').textContent=S.lc.n;document.getElementById('hrn').textContent=S.rc.n;
-document.getElementById('hpl').style.background=lf.col;document.getElementById('hpr').style.background=rf.col;
-document.getElementById('hpl').style.width=Math.max(0,S.lhp)+'%';document.getElementById('hpr').style.width=Math.max(0,S.rhp)+'%';
-document.getElementById('stl').textContent='OUT:'+(S.lp*2.4).toFixed(0)+'GW RECOIL:'+(S.lp*0.14).toFixed(1)+'G';
-document.getElementById('str').textContent='RECOIL:'+(S.rp*0.14).toFixed(1)+'G OUT:'+(S.rp*2.4).toFixed(0)+'GW';
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(k=>k.classList.remove('on'));b.classList.add('on');G.fl=b.dataset.t;cards();});
+function hud(){
+const f1=gf(G.c1,G.p1),f2=gf(G.c2,G.p2);
+document.getElementById('l1').textContent=G.p1+'% '+f1.n;document.getElementById('l2').textContent=f2.n+' '+G.p2+'%';
+document.getElementById('f1').textContent=f1.n;document.getElementById('f2').textContent=f2.n;
+document.getElementById('h1').textContent=G.c1.n;document.getElementById('h2').textContent=G.c2.n;
+document.getElementById('hp1').style.background=f1.col;document.getElementById('hp2').style.background=f2.col;
+document.getElementById('hp1').style.width=Math.max(0,G.h1)+'%';document.getElementById('hp2').style.width=Math.max(0,G.h2)+'%';
+document.getElementById('s1').textContent=(G.p1*2.5).toFixed(0)+'GW | Recoil '+(G.p1*0.14).toFixed(1)+'G';
+document.getElementById('s2').textContent='Recoil '+(G.p2*0.14).toFixed(1)+'G | '+(G.p2*2.5).toFixed(0)+'GW';
 }
-function rst(){S.lhp=100;S.rhp=100;S.cp=0.5;S.over=0;document.getElementById('win').style.display='none';upd();}
-document.getElementById('go').onclick=()=>{document.getElementById('sel').classList.add('hide');rst();};
-document.getElementById('rb').onclick=()=>{setF(0);document.getElementById('sel').classList.remove('hide');};
-document.getElementById('ch').onclick=()=>{document.getElementById('win').style.display='none';document.getElementById('sel').classList.remove('hide');};
-document.getElementById('rm').onclick=rst;
-document.getElementById('sl').oninput=e=>{S.lp=+e.target.value;upd();};
-document.getElementById('sr').oninput=e=>{S.rp=+e.target.value;upd();};
-const fb=document.getElementById('fire'),sb=document.getElementById('sb'),ab=document.getElementById('ab');
-function setF(a){
-if(S.over)return;S.fire=a;fb.classList.toggle('act',!!a);fb.textContent=a?'CLASHING...':'UNLEASH BLAST';
-if(a){S.lrx=-S.lp*0.35;S.rrx=S.rp*0.35;tone(120+S.lp*2,240+S.lp*3,0.3);if(S.snd&&S.ac&&!S.bn){const o=S.ac.createOscillator(),g=S.ac.createGain();o.type='sawtooth';o.frequency.value=100;g.gain.value=0.12;o.connect(g);g.connect(S.ac.destination);o.start();S.bn=o;}}
-else if(S.bn){try{S.bn.stop();}catch(e){}S.bn=null;}
-}
-fb.onpointerdown=e=>{e.preventDefault();setF(1);};onpointerup=()=>setF(0);onpointercancel=()=>setF(0);
-sb.onclick=()=>{if(!S.ac)S.ac=new(window.AudioContext||window.webkitAudioContext)();if(S.ac.state=='suspended')S.ac.resume();S.snd=!S.snd;sb.textContent=S.snd?'SOUND: ON':'SOUND: OFF';sb.classList.toggle('on',S.snd);if(!S.snd&&S.bn){try{S.bn.stop();}catch(e){}S.bn=null;}};
-ab.onclick=()=>{S.ai=!S.ai;ab.textContent=S.ai?'AI: ON':'AI: OFF';ab.classList.toggle('on',S.ai);};
-function drawF(x,y,c,f,p,d){
-cx.save();const hy=f.t>0?Math.sin(S.tm*3+d)*(5+f.t*4):0;cx.translate(x,y+hy);cx.scale(d,1);
-const g=cx.createRadialGradient(0,-40,5,0,-40,60+p*0.8);g.addColorStop(0,f.col);g.addColorStop(1,'transparent');cx.fillStyle=g;cx.beginPath();cx.arc(0,-40,60+p*0.8,0,6.28);cx.fill();
-if(f.t==2){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(0,-92,32,0,6.28);cx.stroke();}
-cx.fillStyle=c.c;cx.beginPath();cx.moveTo(-12,-70);cx.lineTo(-55,40);cx.lineTo(-8,36);cx.fill();
-cx.fillStyle=f.t==2?f.col:c.a;cx.fillRect(-18,-72,36,56);cx.fillStyle='#0f172a';cx.fillRect(-14,-16,11,52);cx.fillRect(3,-16,11,52);
-cx.fillStyle='#fed7aa';cx.beginPath();cx.arc(0,-88,14,0,6.28);cx.fill();cx.fillStyle=f.col;cx.fillRect(4,-91,7,4);
-cx.strokeStyle=c.a;cx.lineWidth=10;cx.beginPath();cx.moveTo(14,-62);cx.lineTo(54,-62);cx.stroke();
-cx.fillStyle=f.col;cx.beginPath();cx.arc(58,-62,8+p*0.06,0,6.28);cx.fill();cx.restore();
-return{x:x+d*62,y:y+hy-62};
-}
-function loop(){
-S.tm+=0.016;
-if(S.ai&&!S.over&&document.getElementById('sel').classList.contains('hide')){S.ait+=0.016;if(S.ait>1.3){S.ait=0;S.rp=Math.min(100,Math.max(5,S.lp+Math.floor((Math.random()-0.45)*24)));document.getElementById('sr').value=S.rp;upd();}}
-if(S.fire&&!S.over){
-S.lrx+=(-S.lp*0.45-S.lrx)*0.15;S.rrx+=(S.rp*0.45-S.rrx)*0.15;
-S.cp=Math.max(0.05,Math.min(0.95,S.cp+(S.lp-S.rp)*0.0025));
-if(S.cp>0.7)S.rhp-=0.45;else if(S.cp<0.3)S.lhp-=0.45;else{S.lhp-=0.06;S.rhp-=0.06;}
-document.getElementById('ct').textContent=S.cp>0.55?S.lc.n+' WINNING CLASH':S.cp<0.45?S.rc.n+' WINNING CLASH':'DEADLOCK';upd();
-if(S.lhp<=0||S.rhp<=0){S.over=1;setF(0);tone(140,30,0.8);document.getElementById('wt').textContent=(S.rhp<=0?S.lc.n:S.rc.n)+' VICTORIOUS!';document.getElementById('win').style.display='block';}
-}else{S.lrx*=0.88;S.rrx*=0.88;}
-cx.fillStyle='#060913';cx.fillRect(0,0,cv.width,cv.height);
-const fy=cv.height*0.64;cx.fillStyle='#0f172a';cx.fillRect(0,fy,cv.width,cv.height-fy);
-const lf=gf(S.lc,S.lp),rf=gf(S.rc,S.rp),ln=drawF(cv.width*0.18+S.lrx,fy-36,S.lc,lf,S.lp,1),rn=drawF(cv.width*0.82+S.rrx,fy-36,S.rc,rf,S.rp,-1);
-if(S.fire){
-const mx=ln.x+(rn.x-ln.x)*S.cp,my=ln.y+(rn.y-ln.y)*S.cp,lr=8+S.lp*0.38,rr=8+S.rp*0.38;
-cx.lineCap='round';cx.strokeStyle=lf.col;cx.lineWidth=lr;cx.beginPath();cx.moveTo(ln.x,ln.y);cx.lineTo(mx,my);cx.stroke();
-cx.strokeStyle='#fff';cx.lineWidth=lr*0.35;cx.beginPath();cx.moveTo(ln.x,ln.y);cx.lineTo(mx,my);cx.stroke();
-cx.strokeStyle=rf.col;cx.lineWidth=rr;cx.beginPath();cx.moveTo(rn.x,rn.y);cx.lineTo(mx,my);cx.stroke();
-cx.strokeStyle='#fff';cx.lineWidth=rr*0.35;cx.beginPath();cx.moveTo(rn.x,rn.y);cx.lineTo(mx,my);cx.stroke();
-cx.fillStyle='#fff';cx.beginPath();cx.arc(mx,my,(lr+rr)*0.65+Math.sin(S.tm*40)*4,0,6.28);cx.fill();
-}
-requestAnimationFrame(loop);
-}
-drawR();upd();loop();</script></body></html>
+function rst(){G.h1=100;G.h2=100;G.cp=0.5;G.end=0;document.getElementById('over').style.display='none';hud();}
+document.getElementById('play').onclick=()=>{document.getElementById('menu').style.display='none';rst();};
+document.getElementById('mb').onclick=()=>{fire(0);document.getElementById('menu').style.display='flex';};
+document.getElementById('bk').onclick=()=>{document.getElementById('over').style.display='none';document.getElementById('menu').style.display='flex';};
+document.getElementById('re').onclick=rst;
+document.getElementById('p1').oninput=e=>{G.p1=+e.target.value;hud();};
+document.getElementById('p2').oninput=e=>{G.p2=+e.target.value;hud();};
+const bl=document.getElementById('blast'),sb=document.getElementById('sb'),ab=document.getElementById('ab');
+function fire(v){
+if(G.end)return;G.fire=v;bl.classList.toggle('act',!!v);bl.textContent=v?'CLASHING...':'UNLEASH BLAST';
