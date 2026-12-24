@@ -2,106 +2,172 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>MARVEL BEAM CLASH</title>
+<title>ANIME ANATOMY STUDIO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-body{background:#05070f;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh}
-#menu{position:fixed;inset:0;z-index:20;background:#070b19;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
-.tabs{display:flex;justify-content:center;gap:8px;margin:8px 0}
-.tab{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:12px}
-.tab.on{background:#fbbf24;color:#000}
-.row{display:flex;gap:10px;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
-.card{flex:0 0 118px;background:#0f172a;border:2px solid #334155;border-radius:10px;padding:10px 6px;text-align:center}
-.card.p1{border-color:#38bdf8;background:#0c4a6e}
-.card.p2{border-color:#22c55e;background:#14532d}
-.orb{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;border:2px solid #fff}
-.bot{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:12px 16px;border-radius:10px;border:1px solid #334155}
-#play{background:#ef4444;color:#fff;border:none;padding:14px 24px;border-radius:8px;font-weight:900;font-size:15px}
-#hud{position:absolute;top:0;left:0;width:100%;padding:12px 16px;display:flex;justify-content:space-between;pointer-events:none}
-.side{width:38%}
-.bar{width:100%;height:14px;background:#1e293b;border:1px solid #64748b;border-radius:4px;overflow:hidden;margin:4px 0}
-.fill{height:100%;width:100%}
-#pad{position:absolute;bottom:0;left:0;width:100%;padding:12px 16px;background:rgba(5,7,15,0.92);display:flex;align-items:center;gap:12px}
-.box{flex:1;display:flex;flex-direction:column;gap:4px}
-input[type=range]{width:100%;height:14px}
-.btn{padding:12px 14px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:bold;font-size:12px}
-.btn.on{border-color:#22c55e;color:#4ade80}
-#blast{background:#0284c7;font-size:14px;padding:15px 22px}
-#blast.act{background:#f59e0b;color:#000}
-#over{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#0f172a;border:2px solid #fbbf24;padding:24px;border-radius:12px;text-align:center;display:none;z-index:30}
+body{background:#0f172a;color:#f8fafc;font-family:-apple-system,sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+#top{background:#1e293b;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #334155;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:#0f172a;color:#cbd5e1;border:1px solid #475569;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.tab.on{background:#38bdf8;color:#000;border-color:#7dd3fc}
+#tip{background:#0f172a;border-left:4px solid #fbbf24;padding:8px 14px;font-size:12px;color:#e2e8f0}
+#wrap{position:relative;flex:1;background:#f8fafc;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#angles{position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.9);padding:10px 12px;border-radius:10px;border:1px solid #334155;display:flex;flex-direction:column;gap:8px;width:190px;z-index:10}
+.srow{display:flex;flex-direction:column;font-size:11px;color:#cbd5e1;gap:3px}
+#bot{background:#1e293b;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #334155;flex-wrap:wrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:#0f172a;color:#fff;border:1px solid #475569;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.btn.on{background:#f59e0b;color:#000;border-color:#fde047}
 </style>
 </head>
 <body>
-<div id="menu">
-  <div style="text-align:center"><h2 style="color:#fbbf24">MARVEL BEAM CLASH</h2><div class="tabs" id="tabs"><button class="tab on" data-t="ALL">ALL</button><button class="tab" data-t="AVENGERS">AVENGERS</button><button class="tab" data-t="F4">FANTASTIC 4</button><button class="tab" data-t="XMEN">X-MEN</button></div></div>
-  <div><b style="color:#38bdf8;font-size:12px">1. SWIPE & PICK YOUR HERO:</b><div class="row" id="r1"></div></div>
-  <div><b style="color:#22c55e;font-size:12px">2. SWIPE & PICK OPPONENT:</b><div class="row" id="r2"></div></div>
-  <div class="bot"><b id="n1" style="color:#38bdf8">THOR</b><button id="play">START FIGHT</button><b id="n2" style="color:#22c55e">DOCTOR DOOM</b></div>
+<div id="top">
+  <b style="color:#38bdf8;font-size:15px">ANIME ANATOMY LAB</b>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-m="head">1. HEAD & FACE</button>
+    <button class="tab" data-m="eyes">2. ANIME EYES</button>
+    <button class="tab" data-m="body">3. FULL BODY</button>
+    <button class="tab" data-m="pose">4. ACTION POSE</button>
+    <button class="tab" data-m="hand">5. HANDS</button>
+  </div>
 </div>
-<div id="hud">
-  <div class="side"><b id="h1" style="color:#38bdf8">THOR</b> <small id="f1"></small><div class="bar"><div id="hp1" class="fill" style="background:#38bdf8"></div></div><small id="s1"></small></div>
-  <b id="mid" style="color:#fbbf24">READY</b>
-  <div class="side" style="text-align:right"><small id="f2"></small> <b id="h2" style="color:#22c55e">DOCTOR DOOM</b><div class="bar"><div id="hp2" class="fill" style="background:#22c55e;float:right"></div></div><small id="s2"></small></div>
+<div id="tip">TIP: Start with a circle, drop the jawline down, and place anime eyes on the lower half of the head.</div>
+<div id="wrap">
+  <canvas id="guide"></canvas>
+  <canvas id="draw"></canvas>
+  <div id="angles">
+    <div class="srow"><span id="yl">Head Turn: 0°</span><input type="range" id="yaw" min="-45" max="45" value="0"></div>
+    <div class="srow"><span id="pl">Head Tilt: 0°</span><input type="range" id="pit" min="-30" max="30" value="0"></div>
+    <div class="srow"><span>Guide Opacity</span><input type="range" id="op" min="0" max="100" value="75"></div>
+  </div>
 </div>
-<canvas id="c"></canvas>
-<div id="over"><h2 id="wt">WINNER</h2><br><button id="re" class="btn" style="background:#fbbf24;color:#000">REMATCH</button> <button id="bk" class="btn">ROSTER</button></div>
-<div id="pad">
-  <div class="box"><small id="l1" style="color:#38bdf8">25%</small><input type="range" id="p1" min="1" max="100" value="25"></div>
-  <button id="mb" class="btn">ROSTER</button><button id="sb" class="btn">SOUND: OFF</button><button id="blast" class="btn">UNLEASH BLAST</button><button id="ab" class="btn on">AI: ON</button>
-  <div class="box"><small id="l2" style="color:#22c55e;text-align:right">25%</small><input type="range" id="p2" min="1" max="100" value="25"></div>
+<div id="bot">
+  <div class="tools">
+    <button class="btn on" id="t-sk">BLUE PENCIL</button>
+    <button class="btn" id="t-ink">BLACK INK</button>
+    <button class="btn" id="t-er">ERASER</button>
+  </div>
+  <div class="tools">
+    <button class="btn" id="undo">UNDO</button>
+    <button class="btn" id="clr">CLEAR PAD</button>
+    <button class="btn" id="tog">HIDE GUIDE</button>
+  </div>
 </div>
 <script>
-const C=[
-{n:'THOR',t:'AVENGERS',c:'#dc2626',a:'#1e293b',f:['God of Thunder','#38bdf8','Odinforce Thor','#f59e0b','Rune King Thor','#c084fc']},
-{n:'IRON MAN',t:'AVENGERS',c:'#991b1b',a:'#dc2626',f:['Mark 85','#38bdf8','Nano Unibeam','#f97316','Infinity Gauntlet','#a855f7']},
-{n:'SCARLET WITCH',t:'AVENGERS',c:'#7f1d1d',a:'#991b1b',f:['Sokovian Hex','#ef4444','Chaos Magic','#dc2626','Darkhold Witch','#be123c']},
-{n:'DR. STRANGE',t:'AVENGERS',c:'#b91c1c',a:'#1d4ed8',f:['Mystic Arts','#f59e0b','Time Stone','#10b981','Strange Supreme','#8b5cf6']},
-{n:'CAPT. MARVEL',t:'AVENGERS',c:'#1e3a8a',a:'#dc2626',f:['Starforce','#f59e0b','Binary Form','#fb923c','Sun-Reigniter','#fde047']},
-{n:'THANOS',t:'AVENGERS',c:'#4c1d95',a:'#ca8a04',f:['Mad Titan','#a855f7','Power Stone','#c026d3','Full Gauntlet','#fbbf24']},
-{n:'DOCTOR DOOM',t:'F4',c:'#15803d',a:'#64748b',f:['Latverian Monarch','#22c55e','Sorcerer Doom','#10b981','God Emperor Doom','#f8fafc']},
-{n:'HUMAN TORCH',t:'F4',c:'#ea580c',a:'#f97316',f:['Flame On!','#f97316','Plasma Inferno','#ef4444','Supernova','#38bdf8']},
-{n:'INVISIBLE WOMAN',t:'F4',c:'#1d4ed8',a:'#2563eb',f:['Psionic Shield','#38bdf8','Hyperspace','#818cf8','Celestial Force','#e0f2fe']},
-{n:'SILVER SURFER',t:'F4',c:'#94a3b8',a:'#cbd5e1',f:['Herald','#cbd5e1','Power Cosmic','#38bdf8','Cosmic Nova','#a855f7']},
-{n:'GALACTUS',t:'F4',c:'#581c87',a:'#6b21a8',f:['World Devourer','#a855f7','Planet Siphon','#d946ef','Lifebringer God','#fbbf24']},
-{n:'CYCLOPS',t:'XMEN',c:'#1e3a8a',a:'#1d4ed8',f:['Ruby Visor','#ef4444','Optic Blast','#dc2626','Visor-Off Max','#ff0033']},
-{n:'JEAN GREY',t:'XMEN',c:'#991b1b',a:'#b91c1c',f:['Omega Telepath','#f59e0b','Phoenix Raptor','#f97316','Dark Phoenix','#ef4444']},
-{n:'MAGNETO',t:'XMEN',c:'#7f1d1d',a:'#991b1b',f:['Magnetism','#a855f7','EM Storm','#c084fc','Pole Reversal','#f43f5e']},
-{n:'STORM',t:'XMEN',c:'#f8fafc',a:'#1e293b',f:['Weather Goddess','#38bdf8','Omega Tempest','#bae6fd','Solar Lightning','#fde047']},
-{n:'APOCALYPSE',t:'XMEN',c:'#1e3a8a',a:'#1d4ed8',f:['En Sabah Nur','#3b82f6','Celestial Tech','#6366f1','First Mutant','#38bdf8']}
-];
-let G={fl:'ALL',c1:C[0],c2:C[6],p1:25,p2:25,h1:100,h2:100,rx1:0,rx2:0,fire:0,cp:0.5,ai:1,at:0,end:0,t:0,snd:0,ac:null,osc:null};
-const cv=document.getElementById('c'),x=cv.getContext('2d');
-function sz(){cv.width=innerWidth;cv.height=innerHeight;}onresize=sz;sz();
-function gf(c,p){const i=p<40?0:p<80?2:4;return{n:c.f[i],col:c.f[i+1],lv:i/2};}
-function beep(f1,f2,d){if(!G.snd||!G.ac)return;const n=G.ac.currentTime,o=G.ac.createOscillator(),g=G.ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0.15,n);g.gain.exponentialRampToValueAtTime(0.001,n+d);o.connect(g);g.connect(G.ac.destination);o.start(n);o.stop(n+d);}
-function cards(){
-const r1=document.getElementById('r1'),r2=document.getElementById('r2');r1.innerHTML='';r2.innerHTML='';
-C.filter(c=>G.fl=='ALL'||c.t==G.fl).forEach(c=>{
-const a=document.createElement('div');a.className='card'+(G.c1==c?' p1':'');a.innerHTML='<div class=orb style=background:'+c.f[5]+'></div><b style=font-size:11px>'+c.n+'</b><div style=font-size:9px;color:#fbbf24>'+c.f[4]+'</div>';a.onclick=()=>{G.c1=c;document.getElementById('n1').textContent=c.n;cards();};r1.appendChild(a);
-const b=document.createElement('div');b.className='card'+(G.c2==c?' p2':'');b.innerHTML='<div class=orb style=background:'+c.f[5]+'></div><b style=font-size:11px>'+c.n+'</b><div style=font-size:9px;color:#fbbf24>'+c.f[4]+'</div>';b.onclick=()=>{G.c2=c;document.getElementById('n2').textContent=c.n;cards();};r2.appendChild(b);
+const TIPS={
+  head:"HEAD & FACE: Eyes sit halfway down the full head. Use the Turn & Tilt sliders on the right to practice 3/4 and looking-up/down angles!",
+  eyes:"ANIME EYES: Upper lashes are thick and dark; leave a gap at the bottom lash line and add a bright white highlight.",
+  body:"FULL BODY (7.5 HEADS): Shoulders = 2 heads wide. Elbows align with the waist; wrists align with the hips.",
+  pose:"ACTION POSE: Tilt the ribcage and pelvis in opposite directions (contrapposto) so the character feels dynamic, not stiff.",
+  hand:"HANDS: Simplify the palm into a rounded pentagon box, then add 3-joint cylinders for each finger."
+};
+let M='head',yaw=0,pit=0,op=0.75,showG=1,tool='sk',drawing=0,strokes=[],cur=[];
+const gCv=document.getElementById('guide'),gx=gCv.getContext('2d');
+const dCv=document.getElementById('draw'),dx=dCv.getContext('2d');
+function rsz(){
+  const r=document.getElementById('wrap').getBoundingClientRect();
+  gCv.width=dCv.width=r.width;gCv.height=dCv.height=r.height;
+  drawGuide();redraw();
+}
+onresize=rsz;
+
+function drawGuide(){
+  gx.clearRect(0,0,gCv.width,gCv.height);
+  if(!showG)return;
+  gx.save();gx.globalAlpha=op;
+  const cx=gCv.width*0.46,cy=gCv.height*0.48;
+  gx.strokeStyle='#0284c7';gx.fillStyle='#0284c7';gx.lineWidth=2;
+
+  if(M==='head'){
+    const R=Math.min(gCv.width,gCv.height)*0.22;
+    const ox=(yaw/45)*R*0.65,oy=(pit/30)*R*0.5;
+    // Cranium circle
+    gx.beginPath();gx.arc(cx,cy-R*0.15,R,0,6.28);gx.stroke();
+    // Side plane oval
+    gx.setLineDash([4,4]);gx.beginPath();gx.ellipse(cx-ox*0.8,cy-R*0.15,R*0.55,R*0.72,0,0,6.28);gx.stroke();gx.setLineDash([]);
+    // Centerline & Eyeline
+    gx.strokeStyle='#ef4444';
+    gx.beginPath();gx.moveTo(cx+ox*0.3,cy-R*1.15);gx.quadraticCurveTo(cx+ox*1.1,cy,cx+ox*0.85,cy+R*1.1);gx.stroke();
+    gx.beginPath();gx.moveTo(cx-R*0.95,cy+oy*0.8);gx.quadraticCurveTo(cx+ox,cy+oy*1.2,cx+R*0.95,cy+oy*0.8);gx.stroke();
+    // Jawline
+    gx.strokeStyle='#0284c7';
+    gx.beginPath();gx.moveTo(cx-R*0.92,cy-R*0.05);gx.lineTo(cx-R*0.65+ox*0.4,cy+R*0.65+oy*0.4);gx.lineTo(cx+ox*0.85,cy+R*1.1+oy*0.5);gx.lineTo(cx+R*0.65+ox*0.4,cy+R*0.65+oy*0.4);gx.lineTo(cx+R*0.92,cy-R*0.05);gx.stroke();
+    // Eye sockets & Nose/Mouth ticks
+    const ex1=cx+ox-R*0.42,ex2=cx+ox+R*0.42,ey=cy+oy+R*0.08;
+    gx.strokeRect(ex1-R*0.18,ey-R*0.12,R*0.36,R*0.22);
+    gx.strokeRect(ex2-R*0.18,ey-R*0.12,R*0.36,R*0.22);
+    gx.beginPath();gx.moveTo(cx+ox*0.95,cy+R*0.48+oy*0.6);gx.lineTo(cx+ox*0.95+6,cy+R*0.54+oy*0.6);gx.stroke();
+    gx.beginPath();gx.moveTo(cx+ox*0.88-12,cy+R*0.76+oy*0.5);gx.lineTo(cx+ox*0.88+12,cy+R*0.76+oy*0.5);gx.stroke();
+  }else if(M==='eyes'){
+    const s=Math.min(gCv.width,gCv.height)*0.22;
+    [-1,1].forEach(d=>{
+      const x=cx+d*s*0.95,y=cy;
+      gx.strokeStyle='#94a3b8';gx.strokeRect(x-s*0.55,y-s*0.35,s*1.1,s*0.7);
+      gx.strokeStyle='#0284c7';gx.lineWidth=4;
+      gx.beginPath();gx.moveTo(x-d*s*0.5,y-s*0.05);gx.quadraticCurveTo(x,y-s*0.42,x+d*s*0.52,y+s*0.12);gx.stroke();
+      gx.lineWidth=2;gx.beginPath();gx.moveTo(x-d*s*0.35,y+s*0.28);gx.lineTo(x+d*s*0.35,y+s*0.28);gx.stroke();
+      gx.beginPath();gx.ellipse(x,y+s*0.02,s*0.24,s*0.27,0,0,6.28);gx.stroke();
+      gx.fillStyle='#ef4444';gx.beginPath();gx.arc(x,y+s*0.02,s*0.09,0,6.28);gx.fill();
+    });
+  }else if(M==='body'){
+    const h=gCv.height*0.82,u=h/7.5,top=gCv.height*0.09;
+    gx.strokeStyle='#cbd5e1';gx.font='11px sans-serif';
+    for(let i=0;i<=7;i++){const y=top+i*u;gx.beginPath();gx.moveTo(cx-150,y);gx.lineTo(cx+150,y);gx.stroke();gx.fillText('Head '+(i+1),cx+155,y+12);}
+    gx.strokeStyle='#0284c7';
+    gx.beginPath();gx.ellipse(cx,top+u*0.5,u*0.35,u*0.48,0,0,6.28);gx.stroke();// Head
+    gx.strokeRect(cx-u*0.75,top+u*1.3,u*1.5,u*1.6);// Ribcage
+    gx.strokeRect(cx-u*0.62,top+u*3.1,u*1.24,u*0.85);// Pelvis
+    [[-0.85,1.4],[-0.95,2.7],[-1.0,3.9],[0.85,1.4],[0.95,2.7],[1.0,3.9],[-0.4,4.0],[-0.42,5.6],[-0.45,7.2],[0.4,4.0],[0.42,5.6],[0.45,7.2]].forEach(j=>{
+      gx.beginPath();gx.arc(cx+j[0]*u,top+j[1]*u,7,0,6.28);gx.stroke();
+    });
+  }else if(M==='pose'){
+    const u=gCv.height*0.11;
+    gx.strokeStyle='#ef4444';gx.beginPath();gx.moveTo(cx-20,cy-u*3.2);gx.quadraticCurveTo(cx+35,cy,cx-15,cy+u*3.4);gx.stroke();
+    gx.strokeStyle='#0284c7';
+    gx.beginPath();gx.arc(cx-15,cy-u*2.8,u*0.45,0,6.28);gx.stroke();
+    gx.save();gx.translate(cx,cy-u*1.5);gx.rotate(-0.18);gx.strokeRect(-u*0.7,-u*0.7,u*1.4,u*1.4);gx.restore();
+    gx.save();gx.translate(cx+10,cy+u*0.2);gx.rotate(0.2);gx.strokeRect(-u*0.6,-u*0.4,u*1.2,u*0.8);gx.restore();
+    [[cx-u*0.8,cy-u*2.0,cx-u*1.8,cy-u*1.2],[cx+u*0.7,cy-u*2.1,cx+u*1.7,cy-u*2.8],[cx-u*0.3,cy+u*0.6,cx-u*0.9,cy+u*3.2],[cx+u*0.5,cy+u*0.6,cx+u*1.3,cy+u*3.0]].forEach(l=>{
+      gx.beginPath();gx.moveTo(l[0],l[1]);gx.lineTo(l[2],l[3]);gx.stroke();
+    });
+  }else if(M==='hand'){
+    const s=Math.min(gCv.width,gCv.height)*0.18;
+    gx.beginPath();gx.moveTo(cx-s*0.5,cy+s*0.6);gx.lineTo(cx-s*0.6,cy-s*0.3);gx.lineTo(cx,cy-s*0.55);gx.lineTo(cx+s*0.6,cy-s*0.25);gx.lineTo(cx+s*0.5,cy+s*0.6);gx.closePath();gx.stroke();
+    [[-0.48,-0.32,-0.12,-1.35],[-0.16,-0.48,-0.08,-1.6],[0.16,-0.46,0.22,-1.52],[0.48,-0.26,0.62,-1.2]].forEach(f=>{
+      gx.beginPath();gx.moveTo(cx+f[0]*s,cy+f[1]*s);gx.lineTo(cx+f[2]*s,cy+f[3]*s);gx.stroke();
+    });
+    gx.beginPath();gx.moveTo(cx-s*0.55,cy+s*0.35);gx.lineTo(cx-s*1.25,cy-s*0.15);gx.stroke();
+  }
+  gx.restore();
+}
+
+function redraw(){
+  dx.clearRect(0,0,dCv.width,dCv.height);
+  dx.lineCap='round';dx.lineJoin='round';
+  strokes.forEach(s=>{
+    if(s.pts.length<2)return;
+    dx.globalCompositeOperation=s.t==='er'?'destination-out':'source-over';
+    dx.strokeStyle=s.t==='sk'?'rgba(56,189,248,0.65)':'#0f172a';
+    dx.lineWidth=s.t==='er'?22:s.t==='sk'?3:2.5;
+    dx.beginPath();dx.moveTo(s.pts[0].x,s.pts[0].y);
+    for(let i=1;i<s.pts.length;i++)dx.lineTo(s.pts[i].x,s.pts[i].y);
+    dx.stroke();
+  });
+  dx.globalCompositeOperation='source-over';
+}
+
+function pos(e){const r=dCv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+dCv.onpointerdown=e=>{drawing=1;cur=[pos(e)];strokes.push({t:tool,pts:cur});redraw();};
+dCv.onpointermove=e=>{if(!drawing)return;cur.push(pos(e));redraw();};
+onpointerup=()=>drawing=0;
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');M=b.dataset.m;
+  document.getElementById('tip').textContent=TIPS[M];
+  document.getElementById('angles').style.display=M==='head'?'flex':'none';
+  drawGuide();
 });
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(k=>k.classList.remove('on'));b.classList.add('on');G.fl=b.dataset.t;cards();});
-function hud(){
-const f1=gf(G.c1,G.p1),f2=gf(G.c2,G.p2);
-document.getElementById('l1').textContent=G.p1+'% '+f1.n;document.getElementById('l2').textContent=f2.n+' '+G.p2+'%';
-document.getElementById('f1').textContent=f1.n;document.getElementById('f2').textContent=f2.n;
-document.getElementById('h1').textContent=G.c1.n;document.getElementById('h2').textContent=G.c2.n;
-document.getElementById('hp1').style.background=f1.col;document.getElementById('hp2').style.background=f2.col;
-document.getElementById('hp1').style.width=Math.max(0,G.h1)+'%';document.getElementById('hp2').style.width=Math.max(0,G.h2)+'%';
-document.getElementById('s1').textContent=(G.p1*2.5).toFixed(0)+'GW | Recoil '+(G.p1*0.14).toFixed(1)+'G';
-document.getElementById('s2').textContent='Recoil '+(G.p2*0.14).toFixed(1)+'G | '+(G.p2*2.5).toFixed(0)+'GW';
-}
-function rst(){G.h1=100;G.h2=100;G.cp=0.5;G.end=0;document.getElementById('over').style.display='none';hud();}
-document.getElementById('play').onclick=()=>{document.getElementById('menu').style.display='none';rst();};
-document.getElementById('mb').onclick=()=>{fire(0);document.getElementById('menu').style.display='flex';};
-document.getElementById('bk').onclick=()=>{document.getElementById('over').style.display='none';document.getElementById('menu').style.display='flex';};
-document.getElementById('re').onclick=rst;
-document.getElementById('p1').oninput=e=>{G.p1=+e.target.value;hud();};
-document.getElementById('p2').oninput=e=>{G.p2=+e.target.value;hud();};
-const bl=document.getElementById('blast'),sb=document.getElementById('sb'),ab=document.getElementById('ab');
-function fire(v){
-if(G.end)return;G.fire=v;bl.classList.toggle('act',!!v);bl.textContent=v?'CLASHING...':'UNLEASH BLAST';
-</script>
-</body>
-</html>
+document.getElementById('yaw').oninput=e=>{yaw=+e.target.value;document.getElementById('yl').textContent='Head Turn: '+yaw+'°';drawGuide();};
+document.getElementById('pit').oninput=e=>{pit=+e.target.value;document.getElementById('pl').textContent='Head Tilt: '+pit+'°';drawGuide();};
