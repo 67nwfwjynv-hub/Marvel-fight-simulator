@@ -1,2 +1,2 @@
-# Marvel-fight-simulator
-Make marvel characters fight with their strongest forms!
+# Goldvera-drawing-guide
+Learn how to draw anime!
